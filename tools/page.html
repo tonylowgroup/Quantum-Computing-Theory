@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quantum Computing Theory</title>
+<meta name="claude:search" content="Home page of Quantum Computing Theory, a lecture course of 30 videos from one qubit to Shor's algorithm and error correction. Visitors turn a phase and watch eight chains of arrows curl up or line up, open cheat sheets, and browse all lectures. Dark page with amber arrows around a clock.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free lecture course in 30 videos: quantum algorithms as arrows that cancel, from one qubit to Shor's algorithm and a machine that corrects its own errors. With one-page cheat sheets.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum Computing Theory">
+<meta property="og:description" content="Arrows that cancel, not magic. A lecture course in 30 videos, with one-page cheat sheets.">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}images/video_01_thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M11 7v18M17 7l6 9-6 9' fill='none' stroke='%23191a1d' stroke-width='3.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/site.css?v={{V}}">
+</head>
+<body>
+<header class="band me">
+  <a href="https://professornano.me"><span aria-hidden="true">←</span> <i>Back to </i>professornano.me</a>
+  <span><a href="{{CHANNEL}}">YouTube<i> channel</i></a><a href="https://www.linkedin.com/in/tony-low-4b470851">LinkedIn</a></span>
+</header>
+<nav class="band">
+  <a class="brand" href="#top">Quantum Computing Theory</a>
+  <span><a href="#cheat-sheets">Cheat sheets</a><a href="#lectures">Lectures</a></span>
+</nav>
+
+<main id="top">
+  <section class="hero band">
+    <canvas id="clock" role="img" aria-label="Eight answers stand around a clock. Each one adds up eight small arrows. Where the arrows curl up, they cancel. Where they line up, they make one long arrow: the answer you read. The pink hand is the phase."></canvas>
+    <div class="intro">
+      <h1>Quantum Computing Theory</h1>
+      <p class="lead">See a quantum algorithm as arrows that cancel, not as magic. Then use them to explain how Shor’s algorithm breaks a code, and how a machine made of faulty parts can run it.</p>
+      <p>A lecture course in 30 videos by Professor Nano. You need complex numbers and matrices, but no course on quantum mechanics.</p>
+      <p class="go">{{GO}}<a class="btn line" href="#cheat-sheets">Get the cheat sheets</a></p>
+    </div>
+    <div class="try">
+      <div><button id="turn" type="button">Turn the phase</button><button id="half" type="button" aria-pressed="false">Stop halfway</button></div>
+      <p class="read" id="read">&nbsp;</p>
+      <p>Or drag the pink hand. Eight paths lead to each of the eight answers, one small arrow for each path. Where the arrows curl up, they cancel. Where they line up, that’s what you read.</p>
+    </div>
+  </section>
+
+  <section class="pico band" id="pico">
+    <img src="images/pico.svg" width="548" height="700" alt="Pico, a small round character. His hair is a crown of arrows, his nose is a plus sign, and he holds a pencil almost as tall as he is.">
+    <div>
+      <h2>Meet Pico, Professor Nano’s TA</h2>
+      <p class="lead">Is a step unclear, or do you wonder “what if”? {{ASK}}</p>
+      <p>Pico is the course’s AI teaching assistant. Any question about the lecture is welcome, also a basic one. If you’re stuck, somebody else is too. It helps if you give the minute in the video and say what you expected to happen.</p>
+      <p class="go"><a class="btn" href="#videos">See the lectures</a></p>
+      <h3>Why is he called Pico?</h3>
+      <p>Pico means a trillionth, and nano means a billionth. So a pico is a thousand times smaller than a nano: the right size for Professor Nano’s assistant. See how far light gets in each:</p>
+      <dl>
+        <div><dt>1 nanosecond, 10<sup>−9</sup> s</dt><dd>30 cm</dd></div>
+        <div><dt>1 picosecond, 10<sup>−12</sup> s</dt><dd>0.3 mm</dd></div>
+      </dl>
+      <p class="note">Pico can make mistakes, so say so in the comments if an answer looks wrong. If he isn’t sure, he asks Professor Nano first. Comments are public: please leave out grades and private details.</p>
+    </div>
+  </section>
+
+  <section class="first band" id="videos">
+    <h2>The lectures</h2>
+    <p>{{LECTURES_INTRO}}</p>
+    <div class="cards">
+{{CARDS}}
+    </div>
+  </section>
+
+  <section class="sheets band" id="cheat-sheets">
+    <h2>One page per lecture</h2>
+    <p>Each cheat sheet holds the key equations, the main takeaways and numbers worth remembering. {{SHEETS_INTRO}}</p>
+    <div class="cards">
+{{SHEETS}}
+    </div>
+  </section>
+
+  <section class="four-lines band">
+    <div><h2>Arrows that cancel, not magic</h2>
+    <p>Four lines carry the course, from two paths through one qubit to a machine that repairs its own errors.</p></div>
+    <div class="four">
+      <figure><div class="tex" data-tex="\text{amplitude of }y=\sum_k B_{yk}A_{kx}"></div><figcaption>Add over all paths, and the wrong answers cancel</figcaption></figure>
+      <figure><div class="tex" data-tex="U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle"></div><figcaption>An answer becomes a sign, and leaves no record</figcaption></figure>
+      <figure><div class="tex" data-tex="|x\rangle\to\tfrac{1}{\sqrt N}\sum_y e^{2\pi i\,xy/N}|y\rangle"></div><figcaption>A hidden rhythm becomes something you can read</figcaption></figure>
+      <figure><div class="tex" data-tex="p_L\approx0.1\left(\frac{p}{p_{\rm th}}\right)^{(d+1)/2}"></div><figcaption>With good enough parts, a bigger code makes fewer errors</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lectures band" id="lectures">
+    <h2>All 30 lectures</h2>
+    <p>Each one opens with a puzzle and a prediction to make. Then the answer is derived, one line at a time. New lectures are added as they are finished, and titles may still change a little.</p>
+    <div class="jump">{{JUMP}}</div>
+{{PARTS}}
+  </section>
+</main>
+
+<footer class="band">
+  <p>The course follows no single textbook. The explanations, derivations and animations are the course’s own.</p>
+  <p><a href="https://professornano.me">professornano.me</a><a href="{{CHANNEL}}">YouTube channel</a><a href="https://www.linkedin.com/in/tony-low-4b470851">LinkedIn</a></p>
+</footer>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
