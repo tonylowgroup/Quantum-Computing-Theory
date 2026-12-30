@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quantum Computing Theory</title>
+<meta name="claude:search" content="Home page of Quantum Computing Theory, a lecture course of 30 videos from one qubit to Shor's algorithm and error correction. Visitors turn a phase and watch eight chains of arrows curl up or line up, open cheat sheets, and browse all lectures. Dark page with amber arrows around a clock.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free lecture course in 30 videos: quantum algorithms as arrows that cancel, from one qubit to Shor's algorithm and a machine that corrects its own errors. With one-page cheat sheets.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum Computing Theory">
+<meta property="og:description" content="Arrows that cancel, not magic. A lecture course in 30 videos, with one-page cheat sheets.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Quantum-Computing-Theory/">
+<meta property="og:image" content="https://tonylowgroup.github.io/Quantum-Computing-Theory/images/video_01_thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M11 7v18M17 7l6 9-6 9' fill='none' stroke='%23191a1d' stroke-width='3.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body>
+<header class="band me">
+  <a href="https://professornano.me"><span aria-hidden="true">←</span> <i>Back to </i>professornano.me</a>
+  <span><a href="https://www.youtube.com/@professornano">YouTube<i> channel</i></a><a href="https://www.linkedin.com/in/tony-low-4b470851">LinkedIn</a></span>
+</header>
+<nav class="band">
+  <a class="brand" href="#top">Quantum Computing Theory</a>
+  <span><a href="#cheat-sheets">Cheat sheets</a><a href="#lectures">Lectures</a></span>
+</nav>
+
+<main id="top">
+  <section class="hero band">
+    <canvas id="clock" role="img" aria-label="Eight answers stand around a clock. Each one adds up eight small arrows. Where the arrows curl up, they cancel. Where they line up, they make one long arrow: the answer you read. The pink hand is the phase."></canvas>
+    <div class="intro">
+      <h1>Quantum Computing Theory</h1>
+      <p class="lead">See a quantum algorithm as arrows that cancel, not as magic. Then use them to explain how Shor’s algorithm breaks a code, and how a machine made of faulty parts can run it.</p>
+      <p>A lecture course in 30 videos by Professor Nano. You need complex numbers and matrices, but no course on quantum mechanics.</p>
+      <p class="go"><a class="btn" href="#lectures">See all 30 lectures</a><a class="btn line" href="#cheat-sheets">Get the cheat sheets</a></p>
+    </div>
+    <div class="try">
+      <div><button id="turn" type="button">Turn the phase</button><button id="half" type="button" aria-pressed="false">Stop halfway</button></div>
+      <p class="read" id="read">&nbsp;</p>
+      <p>Or drag the pink hand. Eight paths lead to each of the eight answers, one small arrow for each path. Where the arrows curl up, they cancel. Where they line up, that’s what you read.</p>
+    </div>
+  </section>
+
+  <section class="pico band" id="pico">
+    <img src="images/pico.svg" width="548" height="700" alt="Pico, a small round character. His hair is a crown of arrows, his nose is a plus sign, and he holds a pencil almost as tall as he is.">
+    <div>
+      <h2>Meet Pico, Professor Nano’s TA</h2>
+      <p class="lead">Is a step unclear, or do you wonder “what if”? Once a lecture is on YouTube, post your question in the comments under the video, and Pico will answer you there.</p>
+      <p>Pico is the course’s AI teaching assistant. Any question about the lecture is welcome, also a basic one. If you’re stuck, somebody else is too. It helps if you give the minute in the video and say what you expected to happen.</p>
+      <p class="go"><a class="btn" href="#videos">See the lectures</a></p>
+      <h3>Why is he called Pico?</h3>
+      <p>Pico means a trillionth, and nano means a billionth. So a pico is a thousand times smaller than a nano: the right size for Professor Nano’s assistant. See how far light gets in each:</p>
+      <dl>
+        <div><dt>1 nanosecond, 10<sup>−9</sup> s</dt><dd>30 cm</dd></div>
+        <div><dt>1 picosecond, 10<sup>−12</sup> s</dt><dd>0.3 mm</dd></div>
+      </dl>
+      <p class="note">Pico can make mistakes, so say so in the comments if an answer looks wrong. If he isn’t sure, he asks Professor Nano first. Comments are public: please leave out grades and private details.</p>
+    </div>
+  </section>
+
+  <section class="first band" id="videos">
+    <h2>The lectures</h2>
+    <p>The first 18 are coming to YouTube soon. Each one opens with a puzzle.</p>
+    <div class="cards">
+      <article>
+        <div class="watch soon">
+          <img src="images/video_01_thumbnail.png" width="1280" height="720" alt="Quantum Computing Theory, a course in 30 lectures. Lecture 1: Wrong answers cancel">
+          <h3>Quantum computers don’t try every answer at once</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>People say a quantum computer tries every answer at once. But when you read it, you get one answer, picked by chance. So what does the work? Find it with one qubit and two gates, then open a lock: the wrong answers cancel.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_02_thumbnail.png" width="1280" height="720" alt="Lecture 2: A book in one qubit?">
+          <h3>Can one qubit store a whole book?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>The angle of a qubit has endless digits, so you could write a whole book into it. Read the qubit, and you get a single bit. Find out where the book goes, and draw any state of one qubit as a point on a sphere.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_03_thumbnail.png" width="1280" height="720" alt="Lecture 3: Every gate is a turn">
+          <h3>Every one-qubit gate is a rotation</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A gate on one qubit is a small table of numbers. On the sphere it’s much simpler: a turn, with an axis and an angle. Find out why nothing else is possible, and write every such gate in a single line.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_04_thumbnail.png" width="1280" height="720" alt="Lecture 4: The spy leaves errors">
+          <h3>How do qubits catch a spy?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Ask a qubit any yes-or-no question, and the answer can change the qubit. For anybody with a secret, that’s good news: a spy who reads the line leaves errors behind. Find the best question to ask, then catch the spy.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_05_thumbnail.png" width="1280" height="720" alt="Lecture 5: 18 petabytes, one word">
+          <h3>Do 50 qubits really hold 18 petabytes?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Write down all the amplitudes of fifty qubits, and you need eighteen petabytes. Read the fifty qubits, and all you get is room for one short word. So where do all those numbers come from, and what are they good for?</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_06_thumbnail.png" width="1280" height="720" alt="Lecture 6: Entangled? One quick test">
+          <h3>How do you spot an entangled state?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Write the four amplitudes of two qubits as a square, and multiply along the two diagonals. If the products are equal, each qubit has a state of its own. If not, the two are entangled. Make such a pair with two gates, and see where its information sits.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_07_thumbnail.png" width="1280" height="720" alt="Lecture 7: Known whole, random halves">
+          <h3>What does half an entangled pair know?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>The pair as a whole is known exactly. But whatever you ask your half, you get a coin toss. So what do you write down for it? And can Bob use his half to send you a message faster than light? One small table answers both: the density matrix.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_08_thumbnail.png" width="1280" height="720" alt="Lecture 8: Hidden answers?">
+          <h3>Do entangled qubits agree in advance?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Ask both halves of an entangled pair the same question, Z or X, and they always agree. Did they plan it? A game can tell. Any plan made in advance wins at most 75% of the rounds, on average. A perfect pair, asked along the right axes, wins 85.4%. This is Bell’s theorem, as a game.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_09_thumbnail.png" width="1280" height="720" alt="Lecture 9: Faster than light?">
+          <h3>Is teleportation faster than light?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Quantum teleportation puts the state of Alice’s qubit onto Bob’s, even on the other side of the world. But until two ordinary bits arrive by phone, all Bob gets is a coin toss. See why no machine can copy every qubit, and how one shared pair and two bits move a state.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_10_thumbnail.png" width="1280" height="720" alt="Lecture 10: Any program, two gates">
+          <h3>Can a quantum computer run any program?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A logical AND forgets: from the answer 0, you can’t tell what went in. Every quantum gate can be undone. So how does a quantum computer do AND? Build any program from two kinds of gates, then clean up the scratch work it leaves behind.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_11_thumbnail.png" width="1280" height="720" alt="Lecture 11: Stuck at 24 or every turn?">
+          <h3>Why do quantum computers need a T gate?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>With Hadamard and S alone, a qubit is stuck at 24 turns. Put T in place of S, and you can come as close as you like to every turn. Add CNOT, and three buttons are enough for every gate there is. The price: about ten T gates for every digit.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_12_thumbnail.png" width="1280" height="720" alt="Lecture 12: The kick comes back">
+          <h3>How does phase kickback work?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A CNOT never flips the digit of its control. And yet, with the right target, it’s the control that changes, and the target stays as it was. Find this kick in a single CNOT, then use it to compare the two answers of a closed box with one question.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_13_thumbnail.png" width="1280" height="720" alt="Lecture 13: Entanglement isn’t enough">
+          <h3>Where does quantum power come from?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A thousand qubits, all entangled, and an ordinary laptop keeps up. So entanglement alone can’t be what makes a quantum computer strong. Take the gates away one at a time, see what a laptop can still follow, and ask what has really been proved.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_14_thumbnail.png" width="1280" height="720" alt="Lecture 14: 200 questions or trillions of years">
+          <h3>Simon’s algorithm: the step before Shor</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A closed box hides a step of two hundred digits. An ordinary computer that uses the box a billion times a second needs more than thirty trillion years to find it, unless it’s very lucky. A quantum computer needs about two hundred uses.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_15_thumbnail.png" width="1280" height="720" alt="Lecture 15: 20 million steps or 210 gates?">
+          <h3>A Fourier transform in 210 gates</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>An ordinary computer pulls the tones out of a list of a million numbers with about 20 million calculations. With the same list in the amplitudes of 20 qubits, 210 gates do it. So why isn’t it in your phone? Build the circuit gate by gate, then look at the catch.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_16_thumbnail.png" width="1280" height="720" alt="Lecture 16: Inside Shor’s algorithm">
+          <h3>The machine inside Shor’s algorithm</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>A gate gives a state back with a phase, and this machine reads the phase as a binary number: ten digits in a single run, almost every time. It’s called phase estimation. Build it gate by gate, and see what every new digit costs.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_17_thumbnail.png" width="1280" height="720" alt="Lecture 17: A loop nobody can walk">
+          <h3>The quantum heart of Shor’s algorithm</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Start at one, multiply by seven, and keep the remainder after dividing by fifteen: 1, 7, 4, 13, and then 1 again. With numbers of six hundred digits, nobody can walk round the loop. A quantum computer doesn’t walk. It reads a phase.</p>
+      </article>
+      <article>
+        <div class="watch soon">
+          <img src="images/video_18_thumbnail.png" width="1280" height="720" alt="Lecture 18: Which locks will fall?">
+          <h3>What can a quantum computer break?</h3>
+          <span>Coming soon to YouTube</span>
+        </div>
+        <p>Close a small RSA lock, open it, then break one with Shor’s algorithm, step by step. The machine never looks for the factors. It looks for a rhythm, and the factors fall out. Then see which other locks fall, and which don’t, as far as anybody knows.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheets band" id="cheat-sheets">
+    <h2>One page per lecture</h2>
+    <p>Each cheat sheet holds the key equations, the main takeaways and numbers worth remembering. The first 18 are here. The others follow with their lectures.</p>
+    <div class="cards">
+      <article>
+        <a class="paper" href="Video_01_Why_Not_Just_Try_Every_Answer_cheat_sheet.pdf"><img src="images/video_01_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 1, Why not just try every answer?"></a>
+        <h3>1. Why not just try every answer?</h3>
+        <a class="btn dark" href="Video_01_Why_Not_Just_Try_Every_Answer_cheat_sheet.pdf">Open cheat sheet 1 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_02_A_Qubit_Is_a_Point_on_a_Sphere_cheat_sheet.pdf"><img src="images/video_02_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 2, A qubit is a point on a sphere"></a>
+        <h3>2. A qubit is a point on a sphere</h3>
+        <a class="btn dark" href="Video_02_A_Qubit_Is_a_Point_on_a_Sphere_cheat_sheet.pdf">Open cheat sheet 2 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_03_Every_Gate_Is_a_Turn_cheat_sheet.pdf"><img src="images/video_03_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 3, Every gate is a turn"></a>
+        <h3>3. Every gate is a turn</h3>
+        <a class="btn dark" href="Video_03_Every_Gate_Is_a_Turn_cheat_sheet.pdf">Open cheat sheet 3 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_04_A_Question_You_Cant_Ask_Twice_cheat_sheet.pdf"><img src="images/video_04_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 4, A question you can’t ask twice"></a>
+        <h3>4. A question you can’t ask twice</h3>
+        <a class="btn dark" href="Video_04_A_Question_You_Cant_Ask_Twice_cheat_sheet.pdf">Open cheat sheet 4 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_05_Fifty_Qubits_Eighteen_Petabytes_cheat_sheet.pdf"><img src="images/video_05_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 5, Fifty qubits, eighteen petabytes"></a>
+        <h3>5. Fifty qubits, eighteen petabytes</h3>
+        <a class="btn dark" href="Video_05_Fifty_Qubits_Eighteen_Petabytes_cheat_sheet.pdf">Open cheat sheet 5 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_06_The_State_That_Wont_Split_cheat_sheet.pdf"><img src="images/video_06_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 6, The state that won’t split"></a>
+        <h3>6. The state that won’t split</h3>
+        <a class="btn dark" href="Video_06_The_State_That_Wont_Split_cheat_sheet.pdf">Open cheat sheet 6 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_07_What_Half_of_a_Pair_Knows_cheat_sheet.pdf"><img src="images/video_07_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 7, What half of a pair knows"></a>
+        <h3>7. What half of a pair knows</h3>
+        <a class="btn dark" href="Video_07_What_Half_of_a_Pair_Knows_cheat_sheet.pdf">Open cheat sheet 7 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_08_The_Game_You_Cant_Win_More_Than_75_Percent_cheat_sheet.pdf"><img src="images/video_08_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 8, The game you can’t win more than 75% of the time"></a>
+        <h3>8. The game you can’t win more than 75% of the time</h3>
+        <a class="btn dark" href="Video_08_The_Game_You_Cant_Win_More_Than_75_Percent_cheat_sheet.pdf">Open cheat sheet 8 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_09_Teleportation_Without_a_Copy_cheat_sheet.pdf"><img src="images/video_09_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 9, Teleportation, without a copy"></a>
+        <h3>9. Teleportation, without a copy</h3>
+        <a class="btn dark" href="Video_09_Teleportation_Without_a_Copy_cheat_sheet.pdf">Open cheat sheet 9 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_10_A_Computer_That_Cant_Forget_cheat_sheet.pdf"><img src="images/video_10_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 10, A computer that can’t forget"></a>
+        <h3>10. A computer that can’t forget</h3>
+        <a class="btn dark" href="Video_10_A_Computer_That_Cant_Forget_cheat_sheet.pdf">Open cheat sheet 10 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_11_A_Few_Gates_Are_Enough_cheat_sheet.pdf"><img src="images/video_11_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 11, A few gates are enough"></a>
+        <h3>11. A few gates are enough</h3>
+        <a class="btn dark" href="Video_11_A_Few_Gates_Are_Enough_cheat_sheet.pdf">Open cheat sheet 11 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_12_The_Kick_That_Comes_Back_cheat_sheet.pdf"><img src="images/video_12_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 12, The kick that comes back"></a>
+        <h3>12. The kick that comes back</h3>
+        <a class="btn dark" href="Video_12_The_Kick_That_Comes_Back_cheat_sheet.pdf">Open cheat sheet 12 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_13_Where_Does_the_Power_Come_From_cheat_sheet.pdf"><img src="images/video_13_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 13, Where does the power come from?"></a>
+        <h3>13. Where does the power come from?</h3>
+        <a class="btn dark" href="Video_13_Where_Does_the_Power_Come_From_cheat_sheet.pdf">Open cheat sheet 13 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_14_One_Question_Every_Bit_cheat_sheet.pdf"><img src="images/video_14_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 14, One question, every bit"></a>
+        <h3>14. One question, every bit</h3>
+        <a class="btn dark" href="Video_14_One_Question_Every_Bit_cheat_sheet.pdf">Open cheat sheet 14 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_15_A_Fourier_Transform_in_210_Gates_cheat_sheet.pdf"><img src="images/video_15_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 15, A Fourier transform in 210 gates"></a>
+        <h3>15. A Fourier transform in 210 gates</h3>
+        <a class="btn dark" href="Video_15_A_Fourier_Transform_in_210_Gates_cheat_sheet.pdf">Open cheat sheet 15 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_16_Reading_a_Phase_cheat_sheet.pdf"><img src="images/video_16_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 16, Reading a phase, digit by digit"></a>
+        <h3>16. Reading a phase, digit by digit</h3>
+        <a class="btn dark" href="Video_16_Reading_a_Phase_cheat_sheet.pdf">Open cheat sheet 16 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_17_The_Rhythm_of_7_to_the_x_cheat_sheet.pdf"><img src="images/video_17_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 17, The rhythm of 7ˣ"></a>
+        <h3>17. The rhythm of 7ˣ</h3>
+        <a class="btn dark" href="Video_17_The_Rhythm_of_7_to_the_x_cheat_sheet.pdf">Open cheat sheet 17 (PDF)</a>
+      </article>
+      <article>
+        <a class="paper" href="Video_18_From_a_Rhythm_to_a_Factor_cheat_sheet.pdf"><img src="images/video_18_cheat_sheet.png" width="1638" height="1158" loading="lazy" alt="Cheat sheet for lecture 18, Shor’s algorithm: from a rhythm to a factor"></a>
+        <h3>18. Shor’s algorithm: from a rhythm to a factor</h3>
+        <a class="btn dark" href="Video_18_From_a_Rhythm_to_a_Factor_cheat_sheet.pdf">Open cheat sheet 18 (PDF)</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="four-lines band">
+    <div><h2>Arrows that cancel, not magic</h2>
+    <p>Four lines carry the course, from two paths through one qubit to a machine that repairs its own errors.</p></div>
+    <div class="four">
+      <figure><div class="tex" data-tex="\text{amplitude of }y=\sum_k B_{yk}A_{kx}"></div><figcaption>Add over all paths, and the wrong answers cancel</figcaption></figure>
+      <figure><div class="tex" data-tex="U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle"></div><figcaption>An answer becomes a sign, and leaves no record</figcaption></figure>
+      <figure><div class="tex" data-tex="|x\rangle\to\tfrac{1}{\sqrt N}\sum_y e^{2\pi i\,xy/N}|y\rangle"></div><figcaption>A hidden rhythm becomes something you can read</figcaption></figure>
+      <figure><div class="tex" data-tex="p_L\approx0.1\left(\frac{p}{p_{\rm th}}\right)^{(d+1)/2}"></div><figcaption>With good enough parts, a bigger code makes fewer errors</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lectures band" id="lectures">
+    <h2>All 30 lectures</h2>
+    <p>Each one opens with a puzzle and a prediction to make. Then the answer is derived, one line at a time. New lectures are added as they are finished, and titles may still change a little.</p>
+    <div class="jump"><a href="#part-a">One qubit</a><a href="#part-b">Qubits together</a><a href="#part-c">Building a computation</a><a href="#part-d">Finding a hidden rhythm</a><a href="#part-e">Search and simulation</a><a href="#part-f">A machine of faulty parts</a></div>
+    <section class="part" id="part-a">
+      <header><h3>A. One qubit</h3><p>What does a qubit hold, and what will it tell you?</p></header>
+      <ol start="1">
+        <li id="lecture-1">
+          <b class="num">1</b>
+          <div><h4>Why not just try every answer?</h4>
+            <p>Multiply along each path, add over all paths, and the wrong answers cancel.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_01_Why_Not_Just_Try_Every_Answer_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\text{amplitude of }y=\sum_k B_{yk}A_{kx}"></div><figcaption>Sum over all paths</figcaption></figure>
+        </li>
+        <li id="lecture-2">
+          <b class="num">2</b>
+          <div><h4>A qubit is a point on a sphere</h4>
+            <p>Two angles describe any state of one qubit, but a reading gives a single bit.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_02_A_Qubit_Is_a_Point_on_a_Sphere_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="|\psi\rangle=\cos\tfrac{\theta}{2}\,|0\rangle+e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle"></div><figcaption>Any state of one qubit</figcaption></figure>
+        </li>
+        <li id="lecture-3">
+          <b class="num">3</b>
+          <div><h4>Every gate is a turn</h4>
+            <p>Every gate on one qubit has an axis and an angle, and that’s all.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_03_Every_Gate_Is_a_Turn_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="U=e^{i\alpha}\left[\cos\tfrac{\theta}{2}\,\mathbf 1-i\sin\tfrac{\theta}{2}\;\mathbf n\cdot\boldsymbol\sigma\right]"></div><figcaption>Any gate on one qubit</figcaption></figure>
+        </li>
+        <li id="lecture-4">
+          <b class="num">4</b>
+          <div><h4>A question you can’t ask twice</h4>
+            <p>A question can change the qubit, so a spy leaves errors behind.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_04_A_Question_You_Cant_Ask_Twice_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="P_{\text{best}}=\tfrac12\left[1+\sqrt{1-|\langle v|w\rangle|^2}\,\right]"></div><figcaption>Best chance to tell two states apart</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-b">
+      <header><h3>B. Qubits together</h3><p>What can two qubits do that two coins can’t?</p></header>
+      <ol start="5">
+        <li id="lecture-5">
+          <b class="num">5</b>
+          <div><h4>Fifty qubits, eighteen petabytes</h4>
+            <p>Every new qubit doubles the list of amplitudes, and every reading cuts it in half.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_05_Fifty_Qubits_Eighteen_Petabytes_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="|\psi\rangle=\sum_x a(x)\,|x\rangle"></div><figcaption>The state of n qubits: 2ⁿ amplitudes</figcaption></figure>
+        </li>
+        <li id="lecture-6">
+          <b class="num">6</b>
+          <div><h4>The state that won’t split</h4>
+            <p>An entangled pair has one state together, and neither half has one alone.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_06_The_State_That_Wont_Split_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\text{it splits}\iff ad=bc"></div><figcaption>Test for two qubits with the amplitudes a, b, c, d</figcaption></figure>
+        </li>
+        <li id="lecture-7">
+          <b class="num">7</b>
+          <div><h4>What half of a pair knows</h4>
+            <p>The whole can be known exactly while each half is a coin toss.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_07_What_Half_of_a_Pair_Knows_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\rho_A=\mathrm{Tr}_B\,|\psi\rangle\langle\psi|"></div><figcaption>What you can know about your half, A</figcaption></figure>
+        </li>
+        <li id="lecture-8">
+          <b class="num">8</b>
+          <div><h4>The game you can’t win more than 75% of the time</h4>
+            <p>No plan made in advance wins more than 75%, and an entangled pair does.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_08_The_Game_You_Cant_Win_More_Than_75_Percent_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="P_{\text{win}}=\cos^2\tfrac{\pi}{8}\approx 85.4\%"></div><figcaption>Best chance to win with a shared pair</figcaption></figure>
+        </li>
+        <li id="lecture-9">
+          <b class="num">9</b>
+          <div><h4>Teleportation, without a copy</h4>
+            <p>One shared pair and two ordinary bits move a state. They don’t copy it, and they don’t beat light.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_09_Teleportation_Without_a_Copy_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="|\psi\rangle|B_{00}\rangle=\tfrac12\sum_{zx}|B_{zx}\rangle\,X^xZ^z|\psi\rangle"></div><figcaption>The same state, sorted by Alice’s two bits</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-c">
+      <header><h3>C. Building a computation</h3><p>How do gates become a computer, and where does its power come from?</p></header>
+      <ol start="10">
+        <li id="lecture-10">
+          <b class="num">10</b>
+          <div><h4>A computer that can’t forget</h4>
+            <p>Keep the input, add the answer, and clean up the scratch work.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_10_A_Computer_That_Cant_Forget_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="U_f\,|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle"></div><figcaption>Any function as a gate</figcaption></figure>
+        </li>
+        <li id="lecture-11">
+          <b class="num">11</b>
+          <div><h4>A few gates are enough</h4>
+            <p>H, T and CNOT come as close as you like to every gate.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_11_A_Few_Gates_Are_Enough_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="m\approx 3\log_2\frac1\varepsilon"></div><figcaption>T gates for one turn about z, up to an error ε</figcaption></figure>
+        </li>
+        <li id="lecture-12">
+          <b class="num">12</b>
+          <div><h4>The kick that comes back</h4>
+            <p>With the right target, a gate kicks its phase back to the control.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_12_The_Kick_That_Comes_Back_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="U_f\,|x\rangle|-\rangle=(-1)^{f(x)}\,|x\rangle|-\rangle"></div><figcaption>Phase kickback</figcaption></figure>
+        </li>
+        <li id="lecture-13">
+          <b class="num">13</b>
+          <div><h4>Where does the power come from?</h4>
+            <p>Without the T gate, a laptop can follow a thousand entangled qubits.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_13_Where_Does_the_Power_Come_From_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="P\;\to\;U P\,U^\dagger"></div><figcaption>How a gate U carries a question P along</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-d">
+      <header><h3>D. Finding a hidden rhythm</h3><p>How does Shor’s algorithm factor a number?</p></header>
+      <ol start="14">
+        <li id="lecture-14">
+          <b class="num">14</b>
+          <div><h4>One question, every bit</h4>
+            <p>One use of a box can bring back a whole secret word.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_14_One_Question_Every_Bit_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="|x\rangle\to\frac{1}{\sqrt{2^n}}\sum_y(-1)^{x\cdot y}\,|y\rangle"></div><figcaption>A Hadamard gate on every wire</figcaption></figure>
+        </li>
+        <li id="lecture-15">
+          <b class="num">15</b>
+          <div><h4>A Fourier transform in 210 gates</h4>
+            <p>Arrows that go all the way round a clock cancel, and only a rhythm survives.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_15_A_Fourier_Transform_in_210_Gates_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="|x\rangle\to\frac{1}{\sqrt N}\sum_y e^{2\pi i\,xy/N}\,|y\rangle"></div><figcaption>Quantum Fourier transform</figcaption></figure>
+        </li>
+        <li id="lecture-16">
+          <b class="num">16</b>
+          <div><h4>Reading a phase, digit by digit</h4>
+            <p>The kick writes the phase, and the Fourier transform, run backwards, reads it.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_16_Reading_a_Phase_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\frac{1}{\sqrt{2^n}}\sum_k e^{2\pi i\,k\varphi}\,|k\rangle\to|\varphi_1\varphi_2\ldots\varphi_n\rangle"></div><figcaption>Phase estimation, for a phase with n binary digits</figcaption></figure>
+        </li>
+        <li id="lecture-17">
+          <b class="num">17</b>
+          <div><h4>The rhythm of 7ˣ</h4>
+            <p>A loop with r stops has phases with r at the bottom.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_17_The_Rhythm_of_7_to_the_x_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="U|u_s\rangle=e^{2\pi i\,s/r}\,|u_s\rangle"></div><figcaption>Phases of “multiply by a, keep the remainder”</figcaption></figure>
+        </li>
+        <li id="lecture-18">
+          <b class="num">18</b>
+          <div><h4>Shor’s algorithm: from a rhythm to a factor</h4>
+            <p>The machine looks for a rhythm, and the factors fall out.</p>
+            <p class="links"><span>Video coming soon</span> <a href="Video_18_From_a_Rhythm_to_a_Factor_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\gcd\!\left(a^{r/2}\pm1,\,N\right)"></div><figcaption>Two factors of N</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-e">
+      <header><h3>E. Search and simulation</h3><p>What else is a quantum computer good for, and where does it stop?</p></header>
+      <ol start="19">
+        <li id="lecture-19">
+          <b class="num">19</b>
+          <div><h4>Search by turning</h4>
+            <p>Two mirrors make a turn, and the turn finds the answer.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="P=\sin^2\big((2k+1)\,\theta\big)"></div><figcaption>Chance of the right answer after k rounds of Grover’s search</figcaption></figure>
+        </li>
+        <li id="lecture-20">
+          <b class="num">20</b>
+          <div><h4>Why not faster than a square root?</h4>
+            <p>Each use of the box drives two runs apart by a small angle at most.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="P\le\sin^2\big((2k+1)\,\theta\big)"></div><figcaption>Best chance after k uses, for every circuit</figcaption></figure>
+        </li>
+        <li id="lecture-21">
+          <b class="num">21</b>
+          <div><h4>Let the machine be nature</h4>
+            <p>Two pushes at the same time become many small steps, one after the other.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="e^{-i(A+B)t}\approx\left(e^{-iAt/r}\,e^{-iBt/r}\right)^r"></div><figcaption>Taking turns in r small steps</figcaption></figure>
+        </li>
+        <li id="lecture-22">
+          <b class="num">22</b>
+          <div><h4>The energy of a molecule</h4>
+            <p>A string of Z gates carries the sign that electrons need.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="a_j=Z\otimes\cdots\otimes Z\otimes\tfrac12(X+iY)"></div><figcaption>Taking an electron out of box j</figcaption></figure>
+        </li>
+        <li id="lecture-23">
+          <b class="num">23</b>
+          <div><h4>Shortcuts for small machines</h4>
+            <p>Turn the dials until the energy is low. No state gets below the floor.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="\langle\psi(\theta)|\hat H|\psi(\theta)\rangle\ge E_0"></div><figcaption>The average energy is never below the lowest one</figcaption></figure>
+        </li>
+        <li id="lecture-24">
+          <b class="num">24</b>
+          <div><h4>One trick behind them all</h4>
+            <p>The gate brings x, and your own turns choose the curve.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="\langle0|\,W D(\beta_{d-1})\cdots D(\beta_1)\,W\,|0\rangle=P(x)"></div><figcaption>A row of turns gives a polynomial</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-f">
+      <header><h3>F. A machine of faulty parts</h3><p>How can it work when every part can fail?</p></header>
+      <ol start="25">
+        <li id="lecture-25">
+          <b class="num">25</b>
+          <div><h4>When the room is watching</h4>
+            <p>The room keeps a record of your qubit, and a record ends the cancelling.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="\rho\to\sum_k K_k\,\rho\,K_k^\dagger"></div><figcaption>What any room can do to a qubit</figcaption></figure>
+        </li>
+        <li id="lecture-26">
+          <b class="num">26</b>
+          <div><h4>Fixing an error without looking</h4>
+            <p>Don’t ask the qubits what they are. Ask if they agree.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="Z_1Z_2\ \text{and}\ Z_2Z_3,\ \text{never}\ Z_1"></div><figcaption>The two questions for three qubits</figcaption></figure>
+        </li>
+        <li id="lecture-27">
+          <b class="num">27</b>
+          <div><h4>A code is a list of questions</h4>
+            <p>An error shows when it clashes with a check.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="PE=-EP\;\Rightarrow\;P\,(E|\psi\rangle)=-(E|\psi\rangle)"></div><figcaption>A check P notices an error E</figcaption></figure>
+        </li>
+        <li id="lecture-28">
+          <b class="num">28</b>
+          <div><h4>The surface code</h4>
+            <p>You see only the two ends of a chain of errors. Below a certain error rate, that’s enough.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="p_L\approx0.1\left(\frac{p}{p_{\rm th}}\right)^{(d+1)/2}"></div><figcaption>Error rate of a protected qubit</figcaption></figure>
+        </li>
+        <li id="lecture-29">
+          <b class="num">29</b>
+          <div><h4>Computing on protected qubits</h4>
+            <p>One gate is always missing, and a magic state supplies it.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="|T\rangle=\frac{|0\rangle+e^{i\pi/4}\,|1\rangle}{\sqrt2}"></div><figcaption>The magic state</figcaption></figure>
+        </li>
+        <li id="lecture-30">
+          <b class="num">30</b>
+          <div><h4>How big is the machine that breaks a code?</h4>
+            <p>The number you want to factor sets the gates, the time, the code and the size of the machine.</p>
+            <p class="links"><span>In the making</span></p></div>
+          <figure><div class="tex" data-tex="\text{physical qubits}\approx\text{patches}\cdot2(d+1)^2"></div><figcaption>Size of the machine</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+  </section>
+</main>
+
+<footer class="band">
+  <p>The course follows no single textbook. The explanations, derivations and animations are the course’s own.</p>
+  <p><a href="https://professornano.me">professornano.me</a><a href="https://www.youtube.com/@professornano">YouTube channel</a><a href="https://www.linkedin.com/in/tony-low-4b470851">LinkedIn</a></p>
+</footer>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
