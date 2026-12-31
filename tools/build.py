@@ -27,12 +27,14 @@ for x in sheets:
     assert (ROOT / f"{x['file']}_cheat_sheet.pdf").exists(), x["n"]
     assert (ROOT / f"images/video_{x['n']:02d}_cheat_sheet.png").exists(), x["n"]
 
+first_n = lambda xs: "All 30" if len(xs) == 30 else f"The first {len(xs)}"
 watch = lambda x: f"https://www.youtube.com/watch?v={x['youtube']}"
+lazy = lambda x: ' loading="lazy"' if x["n"] > 3 else ""
 e = lambda s: escape(s, quote=True)
 
 
 def card(x):
-    inner = (f'<img src="images/video_{x["n"]:02d}_thumbnail.png" width="1280" height="720" alt="{e(x["thumb"])}">\n'
+    inner = (f'<img src="images/video_{x["n"]:02d}_thumbnail.png" width="1280" height="720"{lazy(x)} alt="{e(x["thumb"])}">\n'
              f'          <h3>{e(x["title"])}</h3>\n'
              f'          <span>{"Watch on YouTube" if x["youtube"] else "Coming soon to YouTube"}</span>')
     top = (f'<a class="watch" href="{watch(x)}">\n          {inner}\n        </a>' if x["youtube"]
@@ -86,14 +88,16 @@ if len(online) == 30:
 elif online:
     lectures_intro = "New lectures are added as they are finished. Pick one below."
 else:
-    lectures_intro = f"The first {len(cards)} are coming to YouTube soon. Each one opens with a puzzle."
+    lectures_intro = f"{first_n(cards)} are coming to YouTube soon. Each one opens with a puzzle."
 if PLAYLIST:
     lectures_intro += f' You can also open the <a href="{PLAYLIST}">full course playlist</a>.'
 ask = ("Post your question in the comments under the video, and Pico will answer you there." if online
        else "Once a lecture is on YouTube, post your question in the comments under the video, and Pico will answer you there.")
 
+growing = "" if len(cards) == 30 else "New lectures are added as they are finished, and titles may still change a little."
+
 fill = {
-    "SITE": SITE, "CHANNEL": CHANNEL, "V": str(CSS_VERSION), "GO": go, "ASK": ask, "LECTURES_INTRO": lectures_intro,
+    "SITE": SITE, "CHANNEL": CHANNEL, "V": str(CSS_VERSION), "GO": go, "ASK": ask, "LECTURES_INTRO": lectures_intro, "GROWING": growing and " " + growing,
     "SHEETS_INTRO": "There is one for every lecture." if len(sheets) == 30 else f"The first {len(sheets)} are here. The others follow with their lectures.",
     "CARDS": "\n".join(map(card, cards)), "SHEETS": "\n".join(map(sheet, sheets)),
     "JUMP": "".join(f'<a href="#part-{p[0].lower()}">{e(p[1])}</a>' for p in PARTS),
@@ -126,7 +130,7 @@ for k, name, q, a, b in PARTS:
             if x.get("file"):
                 more.append(f'[Cheat sheet (PDF)]({x["file"]}_cheat_sheet.pdf)')
             md.append(f'| {x["n"]} | **{plain(x["name"])}** <br> {" · ".join(more)} | {plain(x["idea"])} | {plain(x["caption"])} |')
-md += ["", "New lectures are added as they are finished, and titles may still change a little.", "",
+md += (["", growing] if growing else []) + ["",
        "## About this repository", "",
        "`index.html` and this file are written by `tools/build.py` from `tools/lectures.json`. "
        "Change the course there, then run `python3 tools/build.py`."]
