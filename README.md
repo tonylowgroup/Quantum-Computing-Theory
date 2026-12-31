@@ -95,6 +95,54 @@ Pico can make mistakes, so say so in the comments if an answer looks wrong. If h
 
 **18. What can a quantum computer break?** *Coming soon to YouTube.* Close a small RSA lock, open it, then break one with Shor’s algorithm, step by step. The machine never looks for the factors. It looks for a rhythm, and the factors fall out. Then see which other locks fall, and which don’t, as far as anybody knows.
 
+<img src="images/video_19_thumbnail.png" width="480" alt="Lecture 19: Grover’s search, two mirrors">
+
+**19. Grover’s algorithm in one picture.** *Coming soon to YouTube.* Search a lock with a thousand settings, and after 25 rounds the right one comes out almost every time. After 50 rounds, it’s gone again. Why? The search doesn’t try all the settings at once. It turns an arrow, with two mirrors. Find out when to stop.
+
+<img src="images/video_20_thumbnail.png" width="480" alt="Lecture 20: The speed limit of quantum search">
+
+**20. The speed limit of quantum search.** *Coming soon to YouTube.* To find one setting out of a million, a quantum search uses its box 804 times. Could a cleverer circuit do it in twenty? No. Nobody can beat Grover’s search, whatever gates they use. Prove it with nothing but arrows, angles and mirrors.
+
+<img src="images/video_21_thumbnail.png" width="480" alt="Lecture 21: Let the machine be nature">
+
+**21. How a quantum computer simulates nature.** *Coming soon to YouTube.* Nature does everything at the same time. A machine does one gate after the other. So take small steps: a little of one push, a little of the other, and again. Each step is a little wrong, and still the end comes out right. Find out why.
+
+<img src="images/video_22_thumbnail.png" width="480" alt="Lecture 22: A qubit isn’t an electron. It’s a box">
+
+**22. How to put a molecule on qubits.** *Coming soon to YouTube.* A qubit isn’t an electron. It’s a box: one if an electron sits in it, zero if it’s empty. What’s missing is the minus sign when two electrons change places, and a string of Z gates puts it back. Then read the energy of hydrogen, with real numbers.
+
+<img src="images/video_23_thumbnail.png" width="480" alt="Lecture 23: An honest score: small molecules yes, large molecules not known">
+
+**23. What can a small quantum computer do?** *Coming soon to YouTube.* A small machine can’t run for long, so it needs shortcuts to the lowest energy of a molecule. Change things slowly, or turn a few dials and go downhill. Work out both for hydrogen, then keep an honest score: what’s proved, and what isn’t.
+
+<img src="images/video_24_thumbnail.png" width="480" alt="Lecture 24: 3 bad gates make 1 good one">
+
+**24. How 3 bad gates make 1 good one.** *Coming soon to YouTube.* Three gates that each fail in 10% of the runs fail together in only 0.1%, although nobody has measured their error. The trick: put fixed turns of your own in between, and the paths add up to a curve that you choose. It’s behind most quantum algorithms.
+
+<img src="images/video_25_thumbnail.png" width="480" alt="Lecture 25: Nobody looked? The room keeps a record">
+
+**25. Who measures a qubit when nobody looks?** *Coming soon to YouTube.* Your qubit sits in a room with a little light, and nobody measures it. Still, after a few hundred photons it behaves like an ordinary bit. Who has looked? The room. Each photon carries off a tiny record, and the records add up.
+
+<img src="images/video_26_thumbnail.png" width="480" alt="Lecture 26: Fix the error, don’t look">
+
+**26. How to fix a quantum error without looking.** *Coming soon to YouTube.* You can’t copy a qubit, you can’t look at it, and an error can have any angle. So how can anybody repair one? Spread the state over several qubits, and ask them only if they agree. The question itself turns a small error into a full one, or into none.
+
+<img src="images/video_27_thumbnail.png" width="480" alt="Lecture 27: 5 qubits work, 4 never will">
+
+**27. Why it takes five qubits to protect one.** *Coming soon to YouTube.* Five qubits can protect a single one. Four never will. To see why, stop looking at the state and look at a list of questions instead. An error shows when it clashes with a question on the list, and the message sits in the question that nobody asks.
+
+<img src="images/video_28_thumbnail.png" width="480" alt="Lecture 28: Which qubits failed? You never need to know">
+
+**28. You never need to know which qubits failed.** *Coming soon to YouTube.* Five qubits in a row flip, and only two lights go on. More than 33 million patterns would look the same. The surprise of the surface code: you never need to know which one it was. Any repair that closes a loop is right, and only a chain from edge to edge does harm.
+
+<img src="images/video_29_thumbnail.png" width="480" alt="Lecture 29: One gate is always missing">
+
+**29. Why every quantum code is missing a gate.** *Coming soon to YouTube.* Press T on all seven qubits of a code. Not one part fails, and still the alarm goes off in nearly half of all runs. If a code catches every error on a single qubit, at least one gate can’t be done wire by wire. See why, and how a magic state brings it in.
+
+<img src="images/video_30_thumbnail.png" width="480" alt="Lecture 30: 900,000 qubits to break this lock">
+
+**30. Why it takes 900,000 qubits to break RSA.** *Coming soon to YouTube.* How big is the machine that breaks a code? Work it out on one page, from a plan of May 2025: 6.5 billion AND gates, about five days and 897,864 qubits. It’s an estimate on paper. As far as anybody knows, no such machine exists.
+
 ## Cheat sheets
 
 One page for each lecture, with the key equations, the main takeaways and numbers worth remembering.
@@ -119,6 +167,18 @@ One page for each lecture, with the key equations, the main takeaways and number
 | 16 | Reading a phase, digit by digit | [PDF](Video_16_Reading_a_Phase_cheat_sheet.pdf) |
 | 17 | The rhythm of 7ˣ | [PDF](Video_17_The_Rhythm_of_7_to_the_x_cheat_sheet.pdf) |
 | 18 | Shor’s algorithm: from a rhythm to a factor | [PDF](Video_18_From_a_Rhythm_to_a_Factor_cheat_sheet.pdf) |
+| 19 | Search by turning | [PDF](Video_19_Search_by_Turning_cheat_sheet.pdf) |
+| 20 | Why not faster than a square root? | [PDF](Video_20_Why_Not_Faster_Than_a_Square_Root_cheat_sheet.pdf) |
+| 21 | Let the machine be nature | [PDF](Video_21_Let_the_Machine_Be_Nature_cheat_sheet.pdf) |
+| 22 | The energy of a molecule | [PDF](Video_22_The_Energy_of_a_Molecule_cheat_sheet.pdf) |
+| 23 | Shortcuts for small machines | [PDF](Video_23_Shortcuts_for_Small_Machines_cheat_sheet.pdf) |
+| 24 | One trick behind them all | [PDF](Video_24_One_Trick_Behind_Them_All_cheat_sheet.pdf) |
+| 25 | When the room is watching | [PDF](Video_25_When_the_Room_Is_Watching_cheat_sheet.pdf) |
+| 26 | Fixing an error without looking | [PDF](Video_26_Fixing_an_Error_Without_Looking_cheat_sheet.pdf) |
+| 27 | A code is a list of questions | [PDF](Video_27_A_Code_Is_a_List_of_Questions_cheat_sheet.pdf) |
+| 28 | The surface code | [PDF](Video_28_The_Surface_Code_cheat_sheet.pdf) |
+| 29 | Computing on protected qubits | [PDF](Video_29_Computing_on_Protected_Qubits_cheat_sheet.pdf) |
+| 30 | How big is the machine that breaks a code? | [PDF](Video_30_How_Big_Is_the_Machine_That_Breaks_a_Code_cheat_sheet.pdf) |
 
 ## All 30 lectures
 
@@ -173,25 +233,23 @@ One page for each lecture, with the key equations, the main takeaways and number
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 19 | **Search by turning** <br> In the making | Two mirrors make a turn, and the turn finds the answer. | Chance of the right answer after k rounds of Grover’s search |
-| 20 | **Why not faster than a square root?** <br> In the making | Each use of the box drives two runs apart by a small angle at most. | Best chance after k uses, for every circuit |
-| 21 | **Let the machine be nature** <br> In the making | Two pushes at the same time become many small steps, one after the other. | Taking turns in r small steps |
-| 22 | **The energy of a molecule** <br> In the making | A string of Z gates carries the sign that electrons need. | Taking an electron out of box j |
-| 23 | **Shortcuts for small machines** <br> In the making | Turn the dials until the energy is low. No state gets below the floor. | The average energy is never below the lowest one |
-| 24 | **One trick behind them all** <br> In the making | The gate brings x, and your own turns choose the curve. | A row of turns gives a polynomial |
+| 19 | **Search by turning** <br> Video coming soon · [Cheat sheet (PDF)](Video_19_Search_by_Turning_cheat_sheet.pdf) | Two mirrors make a turn, and the turn finds the answer. | Chance of the right answer after k rounds of Grover’s search |
+| 20 | **Why not faster than a square root?** <br> Video coming soon · [Cheat sheet (PDF)](Video_20_Why_Not_Faster_Than_a_Square_Root_cheat_sheet.pdf) | Each use of the box drives two runs apart by a small angle at most. | Best chance after k uses, for every circuit |
+| 21 | **Let the machine be nature** <br> Video coming soon · [Cheat sheet (PDF)](Video_21_Let_the_Machine_Be_Nature_cheat_sheet.pdf) | Two pushes at the same time become many small steps, one after the other. | Taking turns in r small steps |
+| 22 | **The energy of a molecule** <br> Video coming soon · [Cheat sheet (PDF)](Video_22_The_Energy_of_a_Molecule_cheat_sheet.pdf) | A string of Z gates carries the sign that electrons need. | Taking an electron out of box j |
+| 23 | **Shortcuts for small machines** <br> Video coming soon · [Cheat sheet (PDF)](Video_23_Shortcuts_for_Small_Machines_cheat_sheet.pdf) | Turn the dials until the energy is low. No state gets below the floor. | The average energy is never below the lowest one |
+| 24 | **One trick behind them all** <br> Video coming soon · [Cheat sheet (PDF)](Video_24_One_Trick_Behind_Them_All_cheat_sheet.pdf) | The gate brings x, and your own turns choose the curve. | A row of turns gives a polynomial |
 
 ### F. A machine of faulty parts
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 25 | **When the room is watching** <br> In the making | The room keeps a record of your qubit, and a record ends the cancelling. | What any room can do to a qubit |
-| 26 | **Fixing an error without looking** <br> In the making | Don’t ask the qubits what they are. Ask if they agree. | The two questions for three qubits |
-| 27 | **A code is a list of questions** <br> In the making | An error shows when it clashes with a check. | A check P notices an error E |
-| 28 | **The surface code** <br> In the making | You see only the two ends of a chain of errors. Below a certain error rate, that’s enough. | Error rate of a protected qubit |
-| 29 | **Computing on protected qubits** <br> In the making | One gate is always missing, and a magic state supplies it. | The magic state |
-| 30 | **How big is the machine that breaks a code?** <br> In the making | The number you want to factor sets the gates, the time, the code and the size of the machine. | Size of the machine |
-
-New lectures are added as they are finished, and titles may still change a little.
+| 25 | **When the room is watching** <br> Video coming soon · [Cheat sheet (PDF)](Video_25_When_the_Room_Is_Watching_cheat_sheet.pdf) | The room keeps a record of your qubit, and a record ends the cancelling. | What any room can do to a qubit |
+| 26 | **Fixing an error without looking** <br> Video coming soon · [Cheat sheet (PDF)](Video_26_Fixing_an_Error_Without_Looking_cheat_sheet.pdf) | Don’t ask the qubits what they are. Ask if they agree. | The two questions for three qubits |
+| 27 | **A code is a list of questions** <br> Video coming soon · [Cheat sheet (PDF)](Video_27_A_Code_Is_a_List_of_Questions_cheat_sheet.pdf) | An error shows when it clashes with a check. | A check P notices an error E |
+| 28 | **The surface code** <br> Video coming soon · [Cheat sheet (PDF)](Video_28_The_Surface_Code_cheat_sheet.pdf) | You see only the two ends of a chain of errors. Below a certain error rate, that’s enough. | Error rate of a protected qubit |
+| 29 | **Computing on protected qubits** <br> Video coming soon · [Cheat sheet (PDF)](Video_29_Computing_on_Protected_Qubits_cheat_sheet.pdf) | One gate is always missing, and a magic state supplies it. | The magic state |
+| 30 | **How big is the machine that breaks a code?** <br> Video coming soon · [Cheat sheet (PDF)](Video_30_How_Big_Is_the_Machine_That_Breaks_a_Code_cheat_sheet.pdf) | The number you want to factor sets the gates, the time, the code and the size of the machine. | Size of the machine |
 
 ## About this repository
 
