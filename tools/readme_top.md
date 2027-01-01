@@ -9,7 +9,7 @@ By the end, you will look at a quantum algorithm and see arrows that cancel, not
 - **What you see:** circuits, arrows and spheres, calculated from the equations.
 - **What you take away:** a one-page cheat sheet for each video, free to download here.
 
-**[Course website](https://tonylowgroup.github.io/Quantum-Computing-Theory/)** · [Lectures](#the-lectures) · [Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [YouTube channel](https://www.youtube.com/@professornano) · [professornano.me](https://professornano.me)
+**[Course website](https://tonylowgroup.github.io/Quantum-Computing-Theory/)** · **[Watch on YouTube](https://www.youtube.com/playlist?list=PLUzHjCEr0n0c)** · [Lectures](#the-lectures) · [Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [YouTube channel](https://www.youtube.com/@professornano) · [professornano.me](https://professornano.me)
 
 ## Meet Pico, Professor Nano's TA
 
